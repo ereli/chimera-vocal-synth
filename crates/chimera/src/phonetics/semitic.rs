@@ -67,6 +67,10 @@ impl FrontEnd for Script {
 fn point(w: &str) -> &str {
     match w {
         "העולם" => "הָעוֹלָם",
+        "כל" => "כָּל",
+        "מכל" => "מִכָּל",
+        "בכל" => "בְּכָל",
+        "לכל" => "לְכָל",
         "שלום" => "שָׁלוֹם",
         "עולם" => "עוֹלָם",
         "תודה" => "תּוֹדָה",
@@ -152,6 +156,24 @@ fn hebrew(us: &mut [Unit]) {
             || u.base == 'ו' && u.marks.contains('ּ')
     });
     let n = us.len();
+    // Ordinary qamats also spells /o/ in kol and its prefixed forms.
+    // Match base letters so the order of dagesh and vowel marks is immaterial.
+    let spelling: String = us.iter().map(|u| u.base).collect();
+    let kol = matches!(
+        spelling.as_str(),
+        "כל" | "מכל"
+            | "בכל"
+            | "לכל"
+            | "וכל"
+            | "שכל"
+            | "הכל"
+            | "שבכל"
+            | "ובכל"
+            | "ומכל"
+            | "ולכל"
+            | "שמכל"
+            | "שלכל"
+    ) && us[n - 1].marks.is_empty();
     for i in 0..n {
         let last = i + 1 == n;
         let prev = if i == 0 { "" } else { us[i - 1].v };
@@ -163,6 +185,10 @@ fn hebrew(us: &mut [Unit]) {
             .find_map(|c| match c {
                 'ִ' => Some("i"),
                 'ֵ' | 'ֶ' | 'ֱ' => Some("e"),
+                'ָ' if kol && i + 2 == n => Some("o"),
+                'ָ' if i == 0 && matches!(spelling.as_str(), "חכמה" | "חכמת" | "מרדכי") => {
+                    Some("o")
+                }
                 'ַ' | 'ָ' | 'ֲ' => Some("a"),
                 'ֹ' | 'ֺ' | 'ֳ' | 'ׇ' => Some("o"),
                 'ֻ' => Some("u"),

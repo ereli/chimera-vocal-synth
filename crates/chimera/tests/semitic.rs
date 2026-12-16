@@ -63,3 +63,14 @@ fn note_labels_keep_the_original_spelling_even_when_vowels_were_supplied() {
         );
     }
 }
+
+#[test]
+fn qamats_qatan_in_the_four_questions() {
+    assert_eq!(ipa("מִכָּל מִכָּל מִכׇּל מכל"), "mikolmikolmikolmikol");
+    assert_eq!(ipa("כָּל בְּכָל שֶׁבְּכָל"), "kolbeχolʃebχol");
+    assert_eq!(ipa("חָכְמָה"), "χoχma");
+    assert_eq!(ipa("מָחָר קָם קַל"), "maχaʁkamkal");
+    let notes = lyrics_to_syllables("מִכָּל", &EnglishG2P::new());
+    assert_eq!(notes[1].nucleus.ipa, "o");
+    assert_eq!(notes[1].text, "כָּל");
+}
