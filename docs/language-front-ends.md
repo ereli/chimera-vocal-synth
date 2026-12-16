@@ -91,6 +91,26 @@ article assimilation, as in `@ar/ashshams`. For direct IPA control use Speak's I
 Inspect a reading with `chimera syllables "שלום، سَلَام؟"`. The automated tests check
 the IPA, timing instructions and word boundaries. Native-speaker listening is still needed.
 
+
+### Point unmarked Hebrew locally
+
+The optional Phonikud helper predicts niqqud from sentence context. It keeps any Hebrew word
+you've already pointed and preserves Latin text, Arabic, punctuation and lyric layout. The
+308 MB model runs locally and is downloaded separately. Setup uses [uv](https://docs.astral.sh/uv/).
+
+```sh
+mkdir -p .cache/chimera
+curl --fail --location --output .cache/chimera/phonikud.onnx \
+  https://huggingface.co/Phonikud/phonikud-onnx/resolve/b806189fe1fc0085b1012b7560ffb5e8ecfd72a2/phonikud-1.0.int8.onnx
+printf '%s\n' 'הוא ספר את הכסף. היא קראה ספר.' |
+  uv run tools/point-hebrew.py --model .cache/chimera/phonikud.onnx
+```
+
+Paste the result into Speak or Sing. The model can read the first ספר as סָפַר (*counted*)
+and the second as סֵפֶר (*book*). For a lyrics file, pipe it in with
+`< lyrics.txt` and redirect the result to a new file with `> pointed.txt`.
+The app still turns the resulting text into IPA with its own stress and sheva rules.
+
 ## Korean
 
 One Hangul block is one note, and the block keeps its spelling as the note's text. Inside a word

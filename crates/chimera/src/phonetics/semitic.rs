@@ -148,7 +148,8 @@ fn letters(script: Script, w: &str) -> Vec<Unit<'_>> {
 fn hebrew(us: &mut [Unit]) {
     let bare = !us.iter().any(|u| {
         u.marks
-            .contains(['\u{5b0}', 'ֱ', 'ֲ', 'ֳ', 'ִ', 'ֵ', 'ֶ', 'ַ', 'ָ', 'ֹ', 'ֻ', 'ׇ'])
+            .contains(['\u{5b0}', 'ֱ', 'ֲ', 'ֳ', 'ִ', 'ֵ', 'ֶ', 'ַ', 'ָ', 'ֹ', 'ֺ', 'ֻ', 'ׇ'])
+            || u.base == 'ו' && u.marks.contains('ּ')
     });
     let n = us.len();
     for i in 0..n {

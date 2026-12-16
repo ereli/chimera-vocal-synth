@@ -16,6 +16,7 @@ fn hebrew_points_override_guesses_and_keep_mark_order_independent() {
     assert_eq!(ipa("שָׂר שָׁר"), "saʁʃaʁ");
     assert_eq!(ipa("בַּיִת בָּבָה כַּף פֶּה"), "bajitbavakafpe");
     assert_eq!(ipa("רוּחַ"), "ʁuaχ");
+    assert_eq!(ipa("הוּא"), "hu");
     let g = EnglishG2P::new();
     for word in ["רוּחַ", "סֵפֶר", "מֶלֶךְ"] {
         assert_eq!(lyrics_to_syllables(word, &g)[0].nucleus.stress, Some(1));
