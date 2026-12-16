@@ -245,7 +245,12 @@ describe("Sing mode, live keys", () => {
       sing().setTune(song.id);
       expect(sing().lyrics).toBe(song.lyrics!);
       expect(sing().lang).toBe(song.lang ?? "en");
-      if (song.lang === "he") expect(sing().syllables).toHaveLength(song.phrases[0].length);
+      if (song.lang === "he") {
+        expect(sing().syllables).toHaveLength(song.phrases[0].length);
+        // The early holiday demos stopped after just the opening lines.
+        const seconds = song.phrases[0].reduce((sum, [, beats]) => sum + beats, 0) * 60 / song.bpm;
+        expect(seconds).toBeGreaterThan(30);
+      }
       expect(await playTune(song.id, MALE, () => Promise.resolve())).toBe(true);
       expect(sent).not.toBeNull();
       // a syllable to each note: the n-th note is sung while the n-th syllable is lit
