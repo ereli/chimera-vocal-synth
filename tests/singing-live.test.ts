@@ -231,7 +231,8 @@ describe("Sing mode, live keys", () => {
     for (const d of DEMO_SONGS) expect(melodies).toContain(JSON.stringify(d.notes.map(([m, b]) => [m, b])));
     const songs = TUNES.filter((t) => t.lyrics !== undefined);
     expect(songs.filter((t) => t.lang === "he").map((t) => t.id)).toEqual([
-      "passover-adir-hu", "hanukkah-maoz-tzur", "purim-shoshanat-yaakov", "rosh-hashanah-avinu-malkeinu",
+      "passover-adir-hu", "hanukkah-maoz-tzur", "rosh-hashanah-avinu-malkeinu",
+      "passover-dayenu", "passover-chad-gadya",
     ]);
     expect(songs.map((t) => t.name)).toContain("Ночной ветер");
     voice = new WasmVoice(FS);
