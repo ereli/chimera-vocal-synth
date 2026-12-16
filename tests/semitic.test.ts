@@ -20,7 +20,7 @@ test("mixed speech keeps word spans, phrase pauses and Arabic questions in every
 });
 
 test("Sing keeps points on their letters and holds before Arabic punctuation", () => {
-  for (const lang of ["en", "fi", "tr"] as const) {
+  for (const lang of ["en", "fi", "tr", "he"] as const) {
     const notes = lyricsToSyllables("שָׁלוֹם ~؛ سَلَام׃", lang);
     expect(notes.map(s => s.text)).toEqual(["שָׁ", "לוֹם", "~", "سَ", "لَام"]);
     expect(notes[1].wordEnd).toBe(true);

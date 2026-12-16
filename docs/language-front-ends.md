@@ -58,7 +58,7 @@ sung note: the quickest way to check a front end.
 
 ## Hebrew and Arabic
 
-Type **שָׁלוֹם עוֹלָם!** or **مَرْحَبًا بِالْعَالَم!** in Speak (leave **Text is IPA** off)
+Choose **HE** for Hebrew examples and right-to-left input. Type **שָׁלוֹם עוֹלָם!** or **مَرْحَبًا بِالْعَالَم!** in Speak (leave **Text is IPA** off)
 or Sing. Mix scripts freely. EN/TR/FI still chooses how Latin words sound. Sing keeps each
 letter with its marks on the note, and `~` still holds a vowel. The Arabic comma ، and
 semicolon ؛ mark phrase breaks, as do ؟, ۔ and Hebrew ׃. Speak raises the pitch for ؟.
@@ -94,6 +94,8 @@ the IPA, timing instructions and word boundaries. Native-speaker listening is st
 
 ### Point unmarked Hebrew locally
 
+In the local development app, select **HE** and turn on **Auto Niqqud** in Speak or Sing. The setting is shared and saved in the browser. CHIMERA uses the model for pronunciation and keeps the text you typed in the editor. If the model is unavailable, the app reports it and reads the original text.
+
 The optional Phonikud helper predicts niqqud from sentence context. It keeps any Hebrew word
 you've already pointed and preserves Latin text, Arabic, punctuation and lyric layout. The
 308 MB model runs locally and is downloaded separately. Setup uses [uv](https://docs.astral.sh/uv/).
@@ -106,7 +108,7 @@ printf '%s\n' 'הוא ספר את הכסף. היא קראה ספר.' |
   uv run tools/point-hebrew.py --model .cache/chimera/phonikud.onnx
 ```
 
-Paste the result into Speak or Sing. The model can read the first ספר as סָפַר (*counted*)
+With the model in place, run `bun run dev` with `uv` on your PATH to use the toggle. You can also paste the command output into Speak or Sing. The model can read the first ספר as סָפַר (*counted*)
 and the second as סֵפֶר (*book*). For a lyrics file, pipe it in with
 `< lyrics.txt` and redirect the result to a new file with `> pointed.txt`.
 The app still turns the resulting text into IPA with its own stress and sheva rules.
