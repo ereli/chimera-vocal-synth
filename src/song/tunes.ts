@@ -6,7 +6,7 @@
  * After the moods come the engine's other demo songs (contributed ones among them), by name and
  * with their own words.
  */
-import { DEMO_SONGS } from "../wasm/engine.ts";
+import { DEMO_SONGS, type Lang } from "../wasm/engine.ts";
 
 export interface Tune {
   id: string;
@@ -16,6 +16,7 @@ export interface Tune {
   phrases: [number, number][][];
   /** a demo song's own words: choosing it puts them in the lyrics, and Sing sings them a syllable to a note */
   lyrics?: string;
+  lang?: Lang;
 }
 
 /** the demo songs the moods take their melodies from */
@@ -98,4 +99,68 @@ const SONGS: Tune[] = DEMO_SONGS.filter((d) => !borrowed.has(d.name)).map((d) =>
   lyrics: d.lyrics,
 }));
 
-export const TUNES: readonly Tune[] = [...MOODS, ...SONGS];
+// Original melodies for short excerpts of traditional Hebrew liturgy. Text references, in order:
+// https://www.sefaria.org/Pesach_Haggadah,_Nirtzah,_Adir_Hu
+// https://voices.sefaria.org/sheets/530839
+// https://schechter.ac.il/article/shoshanat-yaacov-purim/
+// https://tioh.org/wp-content/uploads/2021/09/TIOH-Machzor-2021.pdf#page=84
+const HOLIDAY_SONGS: Tune[] = [
+  {
+    id: "passover-adir-hu",
+    name: "Adir Hu (Passover)",
+    lang: "he",
+    bpm: 100,
+    octave: { male: -1, female: 0, child: 0 },
+    lyrics: "אַדִּיר הוּא, יִבְנֶה בֵיתוֹ בְּקָרוֹב. בִּמְהֵרָה, בִּמְהֵרָה, בְּיָמֵינוּ בְּקָרוֹב.",
+    phrases: [[
+      [60, 0.5], [64, 1], [67, 1.5],
+      [64, 0.5], [65, 0.5], [67, 0.5], [69, 1], [67, 0.5], [65, 0.5], [67, 2],
+      [64, 0.5], [65, 0.5], [67, 1.5],
+      [65, 0.5], [67, 0.5], [69, 1.5],
+      [67, 0.5], [65, 0.5], [64, 1], [62, 1], [64, 0.5], [62, 0.5], [60, 2],
+    ]],
+  },
+  {
+    id: "hanukkah-maoz-tzur",
+    name: "Ma’oz Tzur (Hanukkah)",
+    lang: "he",
+    bpm: 104,
+    octave: { male: -1, female: 0, child: 0 },
+    lyrics: "מָעוֹז צוּר יְשׁוּעָתִי, לְךָ נָאֶה לְשַׁבֵּחַ. תִּכּוֹן בֵּית תְּפִלָּתִי, וְשָׁם תּוֹדָה נְזַבֵּחַ.",
+    phrases: [[
+      [62, 0.5], [65, 1], [69, 1], [67, 0.5], [65, 0.5], [67, 0.5], [69, 1.5],
+      [67, 0.5], [69, 1], [70, 0.5], [69, 1], [67, 0.5], [65, 0.5], [64, 1], [65, 1.5],
+      [62, 0.5], [65, 1], [69, 1], [67, 0.5], [69, 0.5], [70, 2],
+      [69, 1], [67, 0.5], [65, 1], [64, 0.5], [64, 1], [62, 2],
+    ]],
+  },
+  {
+    id: "purim-shoshanat-yaakov",
+    name: "Shoshanat Ya’akov (Purim)",
+    lang: "he",
+    bpm: 120,
+    octave: { male: -1, female: 0, child: 0 },
+    lyrics: "שׁוֹשַׁנַּת יַעֲקֹב צָהֲלָה וְשָׂמֵחָה, בִּרְאוֹתָם יַחַד תְּכֵלֶת מָרְדֳּכָי.",
+    phrases: [[
+      [64, 0.5], [64, 0.5], [67, 1], [64, 0.5], [67, 0.5], [69, 1],
+      [67, 0.5], [69, 0.5], [72, 1], [71, 0.5], [69, 0.5], [67, 2],
+      [65, 0.5], [67, 0.5], [69, 1], [67, 1], [64, 0.5], [65, 0.5], [67, 1],
+      [64, 0.5], [62, 0.5], [60, 2],
+    ]],
+  },
+  {
+    id: "rosh-hashanah-avinu-malkeinu",
+    name: "Avinu Malkeinu (Rosh Hashanah)",
+    lang: "he",
+    bpm: 76,
+    octave: { male: -1, female: 0, child: 0 },
+    lyrics: "אָבִינוּ מַלְכֵּנוּ, חָנֵּנוּ וַעֲנֵנוּ, כִּי אֵין בָּנוּ מַעֲשִׂים.",
+    phrases: [[
+      [57, 0.5], [60, 1.5], [62, 1], [62, 0.5], [64, 1.5], [65, 2],
+      [64, 0.5], [65, 1.5], [67, 1], [65, 0.5], [64, 0.5], [62, 1.5], [64, 2],
+      [64, 1], [65, 1], [64, 1], [62, 1], [60, 0.5], [59, 0.5], [57, 3],
+    ]],
+  },
+];
+
+export const TUNES: readonly Tune[] = [...MOODS, ...SONGS, ...HOLIDAY_SONGS];
