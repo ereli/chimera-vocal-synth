@@ -260,7 +260,38 @@ const HOLIDAY_SONGS: Tune[] = [
   },
 ];
 
+// Traditional Arabic song, transcribed from https://www.liederkiste.com/embed/Tala_al_badru_alaina.pdf
+// Keep the pickup, combine the tied Gs and hold the last syllable through the closing F.
+const talaLine: [number, number][] = [
+  [65, 0.5], [67, 0.5], [69, 1], [70, 1], [67, 0.5], [69, 0.5], [65, 1], [65, 1],
+];
+const talaVerse: [number, number][] = [
+  ...talaLine,
+  [65, 0.5], [67, 0.5], [69, 1], [70, 1], [67, 0.5], [69, 0.5], [69, 2],
+  ...talaLine,
+  [65, 0.5], [67, 0.5], [69, 0.5], [65, 0.5], [67, 1], [62, 0.5], [67, 1.5], [65, 2],
+];
+const talaRefrain = `طَلَعَ ٱلْبَدْرُ عَلَيْنَا،
+مِنْ ثَنِيَّاتِ ٱلْوَدَاعْ.
+وَجَبَ ٱلشُّكْرُ عَلَيْنَا،
+مَا دَعَا لِلَّهِ دَاعْ ~.`;
+const TALA: Tune = {
+  id: "tala-al-badru",
+  name: "طلع البدر علينا",
+  bpm: 104,
+  octave: { male: -1, female: 0, child: 0 },
+  lyrics: [
+    talaRefrain,
+    "أَيُّهَا ٱلْمَبْعُوثُ فِينَا،",
+    "جِئْتَ بِالْأَمْرِ ٱلْمُطَاعْ.",
+    "جِئْتَ شَرَّفْتَ ٱلْمَدِينَةْ،",
+    "مَرْحَبًا يَا خَيْرَ دَاعْ ~.",
+    talaRefrain,
+  ].join("\n"),
+  phrases: [[...talaVerse, ...talaVerse, ...talaVerse]],
+};
+
 // Vite supplies locally kept arrangements only to the development app.
 declare const __LOCAL_TUNES__: Tune[];
 const localTunes = typeof __LOCAL_TUNES__ === "undefined" ? [] : __LOCAL_TUNES__;
-export const TUNES: readonly Tune[] = [...MOODS, ...SONGS, ...HOLIDAY_SONGS, ...localTunes];
+export const TUNES: readonly Tune[] = [...MOODS, ...SONGS, TALA, ...HOLIDAY_SONGS, ...localTunes];

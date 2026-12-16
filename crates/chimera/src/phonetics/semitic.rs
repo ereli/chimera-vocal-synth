@@ -39,6 +39,9 @@ impl FrontEnd for Script {
                     .contains(['a', 'i', 'u', 'e', 'o', 'ā', 'ī', 'ū'])
     }
     fn word(&self, w: &str) -> Vec<Syllable> {
+        self.word_after(w, None)
+    }
+    fn word_after(&self, w: &str, prev: Option<&str>) -> Vec<Syllable> {
         if *self == Roman {
             return roman(&w[4..], w.starts_with("@ar/"));
         }
@@ -56,7 +59,7 @@ impl FrontEnd for Script {
         };
         match self {
             Hebrew => hebrew(&mut units),
-            Arabic => arabic(&mut units),
+            Arabic => arabic(&mut units, prev.is_some()),
             Roman => unreachable!(),
         }
         syllables(units, *self == Arabic, reading)
@@ -249,7 +252,7 @@ fn hebrew(us: &mut [Unit]) {
     }
 }
 
-fn arabic(us: &mut [Unit]) {
+fn arabic(us: &mut [Unit], connected: bool) {
     let bare = !us
         .iter()
         .any(|u| u.marks.chars().any(|c| matches!(c, 'ً'..='ِ' | 'ْ' | 'ٰ')));
@@ -280,6 +283,10 @@ fn arabic(us: &mut [Unit]) {
         u.long = m.contains('ٰ');
         if m.contains(['ً', 'ٌ', 'ٍ']) {
             u.tail = "n";
+        }
+        // Explicit hamzat al-wasl drops out in connected lyrics, but sounds after a pause.
+        if connected && article && i == 0 && u.base == 'ٱ' && m.is_empty() {
+            continue;
         }
         if i == prefix + 1 && sun {
             continue;

@@ -39,3 +39,11 @@ test("tagged readings agree with native script and leave plain Latin alone", () 
   expect(lyricsToSyllables("@he/shalom @ar/salaam").map(s => s.text)).toEqual(["sha", "lom", "sa", "laam"]);
   expect(lyricsToSyllables("@hello")).toEqual(lyricsToSyllables("hello"));
 });
+
+test("Sing elides the marked Arabic article vowel only in connected lyrics", () => {
+  const joined = lyricsToSyllables("طَلَعَ ٱلْبَدْرُ");
+  expect(joined).toHaveLength(5);
+  expect(joined[3].onset.map(p => p.ipa)).toEqual(["l", "b"]);
+  expect(lyricsToSyllables("طَلَعَ، ٱلْبَدْرُ")).toHaveLength(6);
+  expect(lyricsToSyllables("طَلَعَ الْبَدْرُ")).toHaveLength(6);
+});

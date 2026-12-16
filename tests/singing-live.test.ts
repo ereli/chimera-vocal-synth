@@ -235,6 +235,7 @@ describe("Sing mode, live keys", () => {
       "passover-dayenu", "passover-chad-gadya",
     ]);
     expect(songs.map((t) => t.name)).toContain("Ночной ветер");
+    expect(songs.map((t) => t.name)).toContain("طلع البدر علينا");
     voice = new WasmVoice(FS);
     const sing = useSing.getState;
     let sent: { gestures: Gesture[] } | null = null;
@@ -245,7 +246,7 @@ describe("Sing mode, live keys", () => {
       sing().setTune(song.id);
       expect(sing().lyrics).toBe(song.lyrics!);
       expect(sing().lang).toBe(song.lang ?? "en");
-      if (song.lang === "he") {
+      if (song.lang === "he" || song.id === "tala-al-badru") {
         expect(sing().syllables).toHaveLength(song.phrases[0].length);
         // The early holiday demos stopped after just the opening lines.
         const seconds = song.phrases[0].reduce((sum, [, beats]) => sum + beats, 0) * 60 / song.bpm;
